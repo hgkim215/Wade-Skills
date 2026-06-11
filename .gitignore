@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# oh-my-claudecode runtime state (작업 중 자동 생성)
+.omc/
+
+# 에디터/임시
+*.swp
+*~

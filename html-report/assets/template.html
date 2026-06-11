@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{문서 제목}}</title>
+<style>
+:root {
+  /* 색상 — 따뜻한 Ivory 배경과 차분한 Slate 대비 */
+  --ivory: #FAF9F5;
+  --slate: #141413;
+  --clay:  #D97757;
+  --oat:   #E3DACC;
+
+  /* 상태 색상 */
+  --olive: #788C5D;
+  --rust:  #B04A3F;
+  --amber: #C78E3F;
+  --sky:   #5C7CA3;
+
+  /* 그레이 스케일 */
+  --gray-100: #F0EEE6;
+  --gray-300: #D1CFC5;
+  --gray-500: #87867F;
+  --gray-700: #3D3D3A;
+  --white:    #FFFFFF;
+
+  /* 서체 */
+  --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --sans:  system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --mono:  ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 형태 */
+  --radius-panel: 12px;
+  --radius-row: 8px;
+  --border: 1.5px solid var(--gray-300);
+  --shadow: 0 4px 14px rgba(20, 20, 19, 0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  padding: 56px 24px 120px;
+  background: var(--ivory);
+  color: var(--slate);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 860px; margin: 0 auto; }
+
+/* ---- 타이포그래피 ---- */
+.t-display { font-family: var(--serif); font-size: 38px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.t-h1      { font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 8px; }
+.t-h2      { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.35; }
+.t-body    { font-family: var(--sans); font-size: 15px; color: var(--slate); }
+.t-small   { font-family: var(--sans); font-size: 13.5px; color: var(--gray-700); }
+.t-caption { font-family: var(--sans); font-size: 12px; color: var(--gray-500); font-weight: 500; }
+.t-mono    { font-family: var(--mono); font-size: 13px; background: var(--gray-100); padding: 2px 6px; border-radius: 4px; color: var(--gray-700); }
+
+/* ---- 구조 ---- */
+.rule { border: none; border-top: 1px solid var(--gray-300); margin: 8px 0 24px; }
+section { margin-bottom: 48px; }
+[id] { scroll-margin-top: 24px; }   /* 목차 점프 시 제목 위 여백 확보 */
+
+.doc-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; align-items: center; }
+
+/* ---- 패널/카드 ---- */
+.panel {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-panel);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+/* ---- 지표 그리드 ---- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.metric-card { background: var(--white); border: var(--border); border-radius: var(--radius-panel); padding: 18px 20px; }
+.metric-value { font-family: var(--serif); font-size: 32px; font-weight: 500; color: var(--clay); line-height: 1.2; }
+.metric-label { font-size: 12px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ---- 테이블 ---- */
+.table-wrap { overflow-x: auto; border: var(--border); border-radius: var(--radius-panel); background: var(--white); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; padding: 12px 16px; background: var(--gray-100); color: var(--gray-700);
+     font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1.5px solid var(--gray-300); }
+td { padding: 12px 16px; border-bottom: 1px solid var(--gray-100); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--ivory); }
+
+/* ---- 콜아웃 ---- */
+.callout { border-left: 3px solid var(--clay); background: var(--gray-100);
+           padding: 14px 18px; border-radius: 0 var(--radius-row) var(--radius-row) 0; margin: 16px 0; }
+.callout.warning { border-left-color: var(--amber); }
+.callout.danger  { border-left-color: var(--rust); }
+.callout.info    { border-left-color: var(--sky); }
+
+/* ---- 아코디언 ---- */
+details { border: var(--border); border-radius: var(--radius-row); background: var(--white);
+          margin-bottom: 12px; overflow: hidden; transition: border-color 0.2s ease; }
+details[open] { border-color: var(--clay); }
+summary { padding: 14px 18px; font-weight: 500; cursor: pointer; user-select: none;
+          background: var(--gray-100); display: flex; align-items: center; justify-content: space-between; }
+summary:hover { background: var(--gray-300); }
+.details-content { padding: 18px; border-top: 1px solid var(--gray-300); background: var(--white); }
+
+/* ---- 배지 ---- */
+.badge { display: inline-flex; align-items: center; height: 24px; padding: 0 10px;
+         font-size: 12px; font-weight: 600; border-radius: 999px; }
+.badge-success { background: rgba(120, 140, 93, 0.16); color: var(--olive); }
+.badge-danger  { background: rgba(176, 74, 63, 0.14);  color: var(--rust); }
+.badge-warning { background: rgba(199, 142, 63, 0.16); color: var(--amber); }
+.badge-info    { background: rgba(92, 124, 163, 0.14); color: var(--sky); }
+
+/* ---- 코드 ---- */
+pre { background: var(--gray-100); border: 1px solid var(--gray-300); border-radius: var(--radius-row);
+      padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.55; }
+code { font-family: var(--mono); }
+
+/* ---- TOC (클릭 점프 내비게이션) ---- */
+.toc { background: var(--white); border: var(--border); border-radius: var(--radius-panel); padding: 20px 24px; margin-bottom: 32px; }
+.toc ol { list-style: decimal; margin: 8px 0 0 20px; }
+.toc ol ol { list-style: lower-alpha; margin: 6px 0 6px 18px; }   /* 중첩 소제목 */
+.toc li { margin-bottom: 6px; }
+.toc a { color: var(--slate); text-decoration: none; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
+.toc a:hover { color: var(--clay); border-bottom-color: var(--clay); }
+.toc a.active { color: var(--clay); font-weight: 600; }           /* 현재 보고 있는 섹션 */
+
+.back-to-top { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--gray-500); text-decoration: none; }
+.back-to-top:hover { color: var(--clay); }
+
+/* ---- 링크 ---- */
+a { color: var(--clay); }
+
+/* ---- 푸터 ---- */
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--gray-300); }
+
+/* ---- 인쇄 대응 ---- */
+@media print {
+  body { padding: 0; background: var(--white); }
+  details { border: none; }
+  details > * { display: block; }
+  .panel, .metric-card { box-shadow: none; break-inside: avoid; }
+  a { color: var(--slate); text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <!-- 1. 헤더 -->
+  <header>
+    <h1 class="t-display">{{문서 제목}}</h1>
+    <div class="doc-meta">
+      <span class="t-caption">작성일 {{YYYY-MM-DD}}</span>
+      <span class="t-caption">작성 {{작성 주체}}</span>
+      <span class="badge badge-info">{{상태}}</span>
+    </div>
+  </header>
+  <hr class="rule" style="margin-top: 24px;">
+
+  <!-- 2. 요약 -->
+  <section id="summary">
+    <h2 class="t-h1">요약</h2>
+    <hr class="rule">
+    <div class="panel">
+      <p class="t-body">{{핵심 결론 3~5문장. 독자가 이 패널만 읽어도 결론을 알 수 있게 작성.}}</p>
+    </div>
+  </section>
+
+  <!-- 3. 핵심 지표 (수치가 있을 때만) -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-value">{{42}}</div>
+      <div class="metric-label">{{지표명}}</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">{{98%}}</div>
+      <div class="metric-label">{{지표명}}</div>
+    </div>
+  </div>
+
+  <!-- 4. 목차 — 섹션 2개 이상이면 항상. 소제목이 있으면 2단계 중첩. -->
+  <nav class="toc" aria-label="목차">
+    <span class="t-caption" style="text-transform: uppercase; letter-spacing: 0.05em;">목차</span>
+    <ol>
+      <li>
+        <a href="#section-1">{{섹션 1}}</a>
+        <ol>
+          <li><a href="#section-1-sub-a">{{소제목 A}}</a></li>
+          <li><a href="#section-1-sub-b">{{소제목 B}}</a></li>
+        </ol>
+      </li>
+      <li><a href="#section-2">{{섹션 2}}</a></li>
+      <li><a href="#appendix">부록</a></li>
+    </ol>
+  </nav>
+
+  <!-- 5. 본문 섹션 (소제목에도 id를 부여해 목차에서 바로 점프) -->
+  <section id="section-1">
+    <h2 class="t-h1">{{섹션 제목}}</h2>
+    <hr class="rule">
+
+    <h3 class="t-h2" id="section-1-sub-a" style="margin-bottom: 8px;">{{소제목 A}}</h3>
+    <p class="t-body">{{본문}}</p>
+
+    <div class="callout">
+      <p class="t-small">{{강조하고 싶은 핵심 포인트}}</p>
+    </div>
+
+    <h3 class="t-h2" id="section-1-sub-b" style="margin: 24px 0 8px;">{{소제목 B}}</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>항목</th><th>상태</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>{{항목 A}}</td><td><span class="badge badge-success">완료</span></td><td class="t-small">{{비고}}</td></tr>
+          <tr><td>{{항목 B}}</td><td><span class="badge badge-warning">보류</span></td><td class="t-small">{{비고}}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <a class="back-to-top" href="#top">↑ 맨 위로</a>
+  </section>
+
+  <section id="section-2">
+    <h2 class="t-h1">{{섹션 제목}}</h2>
+    <hr class="rule">
+    <p class="t-body">{{본문}}</p>
+    <a class="back-to-top" href="#top">↑ 맨 위로</a>
+  </section>
+
+  <!-- 6. 부록: 긴 로그/원본 데이터는 접어서 -->
+  <section id="appendix">
+    <h2 class="t-h1">부록</h2>
+    <hr class="rule">
+    <details>
+      <summary>원본 로그 <span class="t-caption">{{N}}줄</span></summary>
+      <div class="details-content">
+        <pre>{{긴 로그 또는 원본 데이터}}</pre>
+      </div>
+    </details>
+  </section>
+
+  <!-- 7. 푸터 -->
+  <footer>
+    <p class="t-caption">Generated by Claude Code · {{YYYY-MM-DD HH:MM}}</p>
+  </footer>
+
+</div>
+
+<!-- 스크롤 스파이: 현재 화면의 섹션을 목차에서 강조 (의존성 없음) -->
+<script>
+(function () {
+  const links = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+  const map = new Map(links.map(a => [decodeURIComponent(a.getAttribute('href').slice(1)), a]));
+  const targets = Array.from(document.querySelectorAll('[id]')).filter(el => map.has(el.id));
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.remove('active'));
+        map.get(e.target.id).classList.add('active');
+      }
+    });
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+  targets.forEach(t => io.observe(t));
+})();
+</script>
+</body>
+</html>
